@@ -1,0 +1,151 @@
+version: "v0.4"
+
+project:
+  name: "Odd starts between consecutive 5-smooth numbers"
+  description: >-
+    List the positive integers of the form 2^a 3^b 5^c in increasing order, with
+    nonnegative integer exponents. Select the half-open intervals between
+    consecutive terms whose left endpoint is odd. We prove that their union has
+    natural density zero, answering MathOverflow 468790. More precisely, the
+    fraction P(N) of integers in [0,N) in this union is (log N)^(-1+o(1)).
+    We prove the equivalence of the product and prime-factor descriptions,
+    the existence of an enumeration, the interval correspondence and the exact
+    change of normalization to the first N positive integers. The proof applies
+    the OpenAI approximation theorem for independent real curve periods.
+  authors: ["FelixDou"]
+  responsible_maintainers: ["FelixDou"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11J13", "11J20"]
+
+sources:
+  - title: "Odd starts between consecutive 5-smooth numbers"
+    type: other
+    relationship: formalizes
+    id: "https://github.com/FelixDou/open-math-agents/blob/a516f8cb37bf8036806ffbd171706435b6d52971/SmoothGaps/Proof.md"
+    authors: ["FelixDou"]
+    note: >-
+      The present solution formalizes the argument in this project's earlier
+      GitHub release. The mathematical note and its first Lean proof were
+      developed together using Codex. This revision ports the proof and
+      collects the correspondence to the question in the same module.
+      No claim to priority over all literature is intended.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "Consecutive integers of the form 2^a 3^b 5^c"
+    type: "web discussion"
+    relationship: background
+    authors: ["Jakub Konieczny"]
+    id: "https://mathoverflow.net/questions/468790"
+    note: >-
+      The question posted on 10 April 2024 defines the exceptional intervals
+      and asks about density zero. The logarithmic rate is an additional claim.
+    author_endorsement: "not-contacted"
+  - title: "On asymptotically automatic sequences"
+    type: paper
+    relationship: background
+    authors: ["Jakub Konieczny"]
+    id: "https://doi.org/10.4064/aa230619-26-4"
+    location: "Acta Arithmetica 215 (2024), 249–287, especially page 257"
+    note: >-
+      The paper considers intervals for a finite prime set, where either
+      endpoint may be missing any of the primes. The question on MathOverflow
+      isolates the left endpoint and the prime 2 for the set {2,3,5}.
+      We prove that specific density assertion and its logarithmic rate.
+    author_endorsement: "not-contacted"
+  - title: "Arithmetic tensor geometry, periods and transcendence"
+    type: other
+    relationship: background
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/382.md"
+    location: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Proofs/PolynomialApproximation.lean#L225-L229"
+    note: >-
+      The independent-list part of Approx.PeriodLists.assembled supplies the
+      lower bound for integer linear forms in log 2, log 3 and log 5.
+      This result is proved by the included Lean sources.
+    author_endorsement: "not-contacted"
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/7348ec2ae0eb40c7516e251a4e009fc4b3cfe448/statements/mo-468790.lean"
+    relationship: builds-on
+    note: >-
+      MMexicann supplied the definitions using Nat.smoothNumbers 6 and the
+      density goal. This project proves that goal and verifies the
+      correspondence to the increasing enumeration.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/7348ec2ae0eb40c7516e251a4e009fc4b3cfe448/reductions/mo-468790.R2.lean"
+    relationship: adapts
+    note: >-
+      TheUnicat's conditional reduction supplies elementary counting,
+      pigeonhole and rounding lemmas. The multiscale argument and disjoint
+      lower-bound intervals in this proof give the quantitative conclusion.
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory"
+    relationship: adapts
+    note: >-
+      The project contains a compatibility port of the 949 modules used by
+      the two period-theorem imports. The source identifiers and changes are
+      described in PORTING.md.
+  - id: "https://github.com/FelixDou/open-math-agents/tree/a516f8cb37bf8036806ffbd171706435b6d52971/SmoothGaps"
+    relationship: builds-on
+    note: >-
+      The same project's earlier Lean 4.34.1 proof, alternative reductions,
+      enumeration check, source archive and verification logs. This project
+      combines the direct quantitative proof with the enumeration check.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/307701"
+    relationship: other
+    note: >-
+      A separate contribution to Left to Solve supplies a reduction and its
+      geometric step for the same question. The present direct proof does
+      not depend on the disposition of that pull request.
+
+status:
+  scope: >-
+    All products, all strictly increasing enumerations, and the full limit
+    over positive integers are covered. The two-sided estimate holds for every
+    positive real epsilon once N is sufficiently large. The result gives no
+    leading constant or explicit threshold.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex examined the problem and prior work, developed the argument,
+        generated Lean code and exposition, adapted existing lemmas and
+        library sources, and ran local Lean and kernel checks.
+      prompting_notes: >-
+        The human requested work on one available Left to Solve Research
+        problem, publication of the proof on GitHub and preparation for Palomar.
+  spend_usd: "not tracked"
+  notes: >-
+    FelixDou is the human project owner and publishing account. The
+    mathematical development, formalization and written explanation were
+    generated by the agent with the cited inputs. No claim of personal
+    invention of the formal proof or independent human verification is made.
+
+fidelity:
+  divergences: >-
+    The original question uses an increasing enumeration and half-open
+    intervals. SourceQuestion.density_zero uses that convention on [1,N].
+    SourceQuestion.shift gives the exact relation to the [0,N) count.
+    The statements about the exponent strengthen the density conclusion.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The same agent checked the original statement, explicit
+    endpoint examples and the Lean proof of equivalence between both definitions
+    of the selected set. Independent human review and priority have not been
+    established.
+
+acknowledgements: >-
+  Jakub Konieczny posed the question. MMexicann formalized the goal and
+  TheUnicat supplied the earlier reduction. The proof uses OpenAI's period
+  approximation theorem and Lean's Mathlib library.

@@ -1,0 +1,39 @@
+{
+  "openai/math": {
+    "revision": "d8a83e95f2784780115951f4e26343f0de305676",
+    "tree": {
+      "lean/OAI/NumberTheory/Transcendence": "d0430057221fecb2a881c5e28dc7a25bb62680f3"
+    },
+    "files_verified_in_tree": 948,
+    "blobs": {
+      "lean/OAI/NumberTheory/Approximation/Weak.lean": "e05541ebb15ab16a2ecfef4fe72b2faf27e953e3",
+      "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    }
+  },
+  "lefttosolve2/open-math-agents": {
+    "revision": "7348ec2ae0eb40c7516e251a4e009fc4b3cfe448",
+    "blobs": {
+      "statements/mo-468790.lean": "28fb79faaf93aab68a062d1c80761cf1f0b4c230",
+      "reductions/mo-468790.R2.lean": "0f07d0e1d19e7241e037c5b0992a823c78eca46b"
+    }
+  },
+  "port": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "upstream_files": 949,
+    "unchanged_files": 946,
+    "changes": {
+      "vendor/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean": {
+        "original_sha256": "b65ad7b0d0d2e70a3ca3b509b42be906c24a6bdd585edf8fa6ae6543a3d88466",
+        "ported_sha256": "e991a12f8915361ce107aebbee20d17e3afde9209a767ae0e2cee814c10df41d"
+      },
+      "vendor/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean": {
+        "original_sha256": "40d8e81849cbdee1db03efd8caa5c40a86732b0f42f32e228c92f2a51bc37a0b",
+        "ported_sha256": "909b810ed41ac578a5e53e6a237464b89a6ad0c4aab084e9e81cea5e0403660b"
+      },
+      "vendor/OAI/NumberTheory/Transcendence/Curves/RCost/Height.lean": {
+        "original_sha256": "ebdc28170f4bd3b6c22b2872e19e9bf99a2c339fc9c8d04ebaecf689a76c419f",
+        "ported_sha256": "39cb31fa3af7e806d5e5bb1aa204846782fa632032bee4ad96aa07feea966c40"
+      }
+    }
+  }
+}

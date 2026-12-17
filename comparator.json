@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SourceQuestion.products_eq",
+    "SourceQuestion.enumerated",
+    "SourceQuestion.intervals_match",
+    "SourceQuestion.shift",
+    "SourceQuestion.density_zero",
+    "OMA.S_mo_468790.main",
+    "SmoothGap.rate",
+    "SmoothGap.log_ratio_natural"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
