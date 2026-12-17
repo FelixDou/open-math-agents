@@ -1,0 +1,10 @@
+TY  - COMP
+AU  - Doublet, Félix
+TI  - Odd starts between consecutive 5-smooth numbers
+PY  - 2026
+DA  - 2026/12/17
+PB  - GitHub
+ET  - 1de673924e6de111cb824bc677db077a6cdc549e
+UR  - https://github.com/FelixDou/open-math-agents/tree/1de673924e6de111cb824bc677db077a6cdc549e
+N1  - Lean 4 formalization of MathOverflow question 468790. Maintained by Félix Doublet. Argument, formalization and exposition developed with OpenAI Codex (GPT-6).
+ER  - 

@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{05685D}
+\definecolor{slate}{HTML}{425765}
+\definecolor{mist}{HTML}{EAF5F2}
+\definecolor{pale}{HTML}{E4EBF0}
+\newlength{\gu}
+\newcommand{\segment}[4]{\colorbox{#1}{\makebox[\dimexpr#2\gu-.7pt\relax][c]{\rule[-5pt]{0pt}{17pt}\sffamily\bfseries\small\color{#3}#4}}\hspace{.7pt}}
+\definecolor{rulegrey}{HTML}{B7CBD0}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+  pdftitle={Odd starts between consecutive 5-smooth numbers},pdfauthor={Félix Doublet},pdfsubject={Lean formalization of MathOverflow 468790, developed with OpenAI Codex (GPT-6)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{slate}MathOverflow 468790\quad /\quad 17 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Exceptional intervals between 5-smooth numbers}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\subhead}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\heading}[1]{{\color{ink}\sffamily\bfseries\fontsize{21}{25}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\lean}[1]{{\small\ttfamily\color{teal}#1}}
+\newcommand{\sm}{\mathcal S}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ellf}{\lambda}
+\newcommand{\msrc}{https://mathoverflow.net/questions/468790}
+\newcommand{\lts}{https://github.com/lefttosolve2/open-math-agents/blob/7348ec2ae0eb40c7516e251a4e009fc4b3cfe448}
+\newcommand{\oaip}{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence}
+\newcommand{\proofroot}{https://github.com/FelixDou/open-math-agents/blob/1de673924e6de111cb824bc677db077a6cdc549e}
+\newcommand{\scholar}{https://scholar.google.com/citations?user=--3UzosAAAAJ\&hl=en}
+\begin{document}
+\raggedbottom
+\heading{Odd starts between consecutive\\5-smooth numbers}
+{\sffamily\small\color{slate}\href{\scholar}{\bfseries Félix Doublet}\quad Formalization maintainer\hfill Developed with OpenAI Codex (GPT-6)\par}
+Let $\sm=\{2^a3^b5^c:a,b,c\in\Z_{\ge0}\}$.
+For $m\in\sm$, write $m^+$ for the next member. Jakub Konieczny
+\href{\msrc}{asked} whether the integers in intervals $[m,m^+)$ with $m$ odd have
+density zero. Let $E$ be this set of integers and put
+\[
+ P(N)=\frac{\#(E\cap[0,N))}{N},\qquad L=\log_2 N.
+\]
+\begingroup\setlength{\fboxsep}{10pt}
+\noindent\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+{\sffamily\bfseries\color{teal}Theorem.}\quad For every $\varepsilon>0$, all sufficiently large integers $N$ satisfy
+\[
+             L^{-1-\varepsilon}\ \le\ P(N)\ \le\ L^{-1+\varepsilon}.
+\]
+In particular $P(N)\to0$, and $\log P(N)/\log\log N\to-1$ with natural logarithms.
+\end{minipage}}\endgroup
+
+The interval lengths matter. For example, $[15,16)$ contributes just $15$,
+whereas $[25,27)$ contributes $25$ and $26$. The next interval
+$[27,30)$ contributes three more integers. In all, $P(30)=10/30$.
+
+\begingroup\setlength{\fboxsep}{0pt}
+\setlength{\gu}{.05\linewidth}
+\noindent\segment{pale}{3}{ink}{12}%
+\segment{teal}{1}{white}{15}%
+\segment{pale}{2}{ink}{16}%
+\segment{pale}{2}{ink}{18}%
+\segment{pale}{4}{ink}{20}%
+\segment{pale}{1}{ink}{24}%
+\segment{teal}{2}{white}{25}%
+\segment{teal}{3}{white}{27}%
+\segment{pale}{2}{ink}{30}\par
+{\small\sffamily\color{slate}The gaps in $[12,32)$, labelled by their left endpoints and drawn to scale.
+\textcolor{teal}{Dark intervals count toward $E$.}}\par
+\endgroup
+
+\subhead{1\quad Separation of logarithms}
+Put $\alpha=\log_2 3$, $\beta=\log_2 5$ and $\ellf(a,b,c)=a+b\alpha+c\beta$.
+For every $\delta>0$ and all sufficiently large real $H$, every nonzero
+integer triple of sup norm at most $H$ satisfies
+\begin{equation}
+ |\ellf(a,b,c)|\ \ge\ H^{-2-\delta}. \tag{1}
+\end{equation}
+Indeed, $\log 2,\log 3,\log 5$ are real curve periods since their
+exponentials are algebraic. They are linearly independent over $\mathbb Q$.
+Clearing denominators in a dependence and exponentiating would give an
+equality of two products of prime powers, forcing all exponents to agree.
+The \href{\oaip/Proofs/PolynomialApproximation.lean\#L225-L229}{OpenAI period approximation theorem}
+for an independent list of length three therefore gives the bound in (1)
+for $|a\log 2+b\log 3+c\log 5|$. Divide by $\log 2<1$.
+
+\subhead{2\quad The lower bound}
+For each integer $0\le c<L/6$, choose $m_c=3^b5^c$ with $b$ maximal
+subject to $2m_c\le N$. This is possible for large $N$ because
+$1+c\beta\le L$. These odd starts are distinct and
+\[
+       N/6<m_c\le N/2,\qquad m_c<m_c^+\le 2m_c\le N .
+\]
+Indeed, $3m_c>N/2$ by maximality, and $2m_c$ is smooth. The exponent
+of five distinguishes the starts. Each of the two exponent triples lies
+in $[0,L]^3$, so we can apply (1) to their
+difference and use $\log u\le u-1$ and $\log 2\ge 1/2$ to obtain
+\[
+ m_c^+-m_c\ \ge\ m_c(\log 2)\,L^{-2-\delta}
+           \ \ge\ (N/12)\,L^{-2-\delta}.
+\]
+No selected interval contains another start since $m_c^+$ is the first
+smooth integer after $m_c$. Adding at least $L/6$ disjoint contributions gives
+$P(N)\ge L^{-1-\delta}/72$. Taking $\delta=\varepsilon/2$ absorbs the constant.
+\newpage
+\heading{The uniform upper bound}
+\subhead{3\quad Approximating every real target}
+For $0\le\theta<1$ let $\mathcal C(\theta)$ mean that for all sufficiently
+large $X$, every $t\in\R$ admits integers $a,b,c$ with
+\begin{equation}
+ |b|,|c|\le X,\qquad |t-\ellf(a,b,c)|\le X^{-2\theta}. \tag{2}
+\end{equation}
+Rounding $t$ proves $\mathcal C(0)$. Assume $\mathcal C(\gamma)$ and take
+$\gamma<\theta<1$ with $3\theta-2\gamma<1$. Choose $\delta>0$ so small
+that $3\theta-2\gamma+\theta\delta<1$.
+
+Apply (2) with exponent $\gamma$ and budget $X/2$, leaving a residual
+$|r|\le(X/2)^{-2\gamma}$. Put $Q=\lceil X^\theta\rceil$. Place the
+$(Q+1)^2$ fractional parts of $i\alpha+j\beta$, $0\le i,j\le Q$, into
+$Q^2$ equal subintervals of $[0,1)$. Two in the same subinterval yield a
+step $z=\ellf(u,v,w)$ with $(v,w)\ne(0,0)$ and $|v|,|w|\le Q$.
+Since $\alpha<2$ and $\beta<3$, $|u|\le1+5Q\le12X^\theta$. Thus
+\[
+ (12X^\theta)^{-2-\delta}\le |z|\le Q^{-2}\le X^{-2\theta}.
+\]
+Take $k$ nearest to $r/z$ and add $k(u,v,w)$ to the first triple. Then
+$|r-kz|\le |z|/2$. The change to either constrained coordinate is at most
+\[
+ 2X^\theta\left(\frac{|r|}{|z|}+1\right)
+  \ \le\ 2^{1+2\gamma}12^{2+\delta} X^{3\theta-2\gamma+\theta\delta}+2X^\theta
+  \ =\ o(X).
+\]
+For large $X$ this costs at most $X/2$, and the new residual is at most
+$X^{-2\theta}$. Both requirements are uniform in $t$. This proves $\mathcal C(\theta)$.
+To reach any given $0<\theta<1$, take $n$ equal increments $d=\theta/n$ with
+$\theta+2d<1$. At step $j$, $3jd-2(j-1)d=jd+2d<1$.
+
+\subhead{4\quad Forcing the approximation to lie above the start}
+Fix $0<s<2$ and choose $s/2<\theta<1$. Take $X=L/32$, $e=X^{-2\theta}$
+and $M=\lceil X\rceil$. For any integer $Y>\sqrt N$, put $y=\log_2Y$.
+Apply (2) to $t=y+2e-M(\alpha+\beta)$. It gives
+\[
+ y+e\le\ellf(a,b+M,c+M)\le y+3e .
+\]
+The last two exponents lie in $[0,3X]$, so their contribution is at most
+$15X<y$. Thus $a\ge0$ too. Exponentiating produces $S\in\sm$ with
+\[
+ Y<S\le Y\,2^{3e}\le Y(1+6e)\le Y(1+L^{-s}).
+\]
+Here $2^u\le1+2u$ for $0\le u\le1$ by convexity, and $6e\le L^{-s}$ eventually
+because $2\theta>s$. The offset $2e$ ensures that $S$ lies strictly above $Y$,
+even when $Y$ itself is smooth.
+
+\subhead{5\quad Counting the exceptional integers}
+Every odd start $m<N$ is $3^b5^c$ with $0\le b,c\le L$. Each $m\le\sqrt N$
+contributes at most $\sqrt N$ since $m^+\le2m$. For $m>\sqrt N$, step 4
+gives $m^+-m\le mL^{-s}$, even if the last interval is cut off at $N$.
+For a fixed $b$, the sum of $3^b5^c<N$ over $c$ is at most $5N/4$
+by geometric summation. Summing over at most $L+1$ choices of $b$ gives
+\[
+ P(N)\le \frac{(L+1)^2}{\sqrt N}+\frac54(L+1)L^{-s}.
+\]
+Take $s=2-\varepsilon/2$ for $0<\varepsilon<1$. Both terms are then
+$o(L^{-1+\varepsilon})$. Larger $\varepsilon$ follow by monotonicity. Finally,
+the logarithm of the two-sided estimate squeezes $\log P(N)/\log L$
+to $-1$, and $\log L=\log\log N-\log\log 2$. \hfill$\square$
+\newpage
+\heading{The formal result}
+\subhead{Two ways to count the same set}
+The \href{\msrc}{original question} orders the products as a strictly increasing sequence $s_0,s_1,\ldots$.
+It counts the integers in $[s_k,s_{k+1})$ whenever $s_k$ is odd.
+The \href{\lts/statements/mo-468790.lean}{Left to Solve statement} asks if $u\le n<v$ for smooth numbers $u,v$ with $u$ odd and no smooth number strictly between them. These definitions agree. An intervening product would have an index strictly between $k$ and $k+1$. Conversely, two indices separated by at least two give an intervening product.
+
+In Mathlib the prime bound in \lean{Nat.smoothNumbers 6} is strict.
+Its members are positive and have no prime factors other than $2$, $3$ and $5$.
+This includes $1$. The powers of $2$ show that the set is infinite.
+If $Q(N)$ counts the selected integers among $1,\ldots,N$ as a proportion,
+then for $N>0$,
+\[
+ Q(N)=\frac{N+1}{N}\,P(N+1).
+\]
+Indeed, zero is never selected. Thus the theorem answers the question with either convention.
+
+\subhead{Eight statements checked in Lean}
+The \href{\proofroot/Challenge.lean}{reference file} imports only Mathlib. The \href{\proofroot/Solution.lean}{solution} proves all eight statements in a separate module. The links below point to the corresponding proofs in the fixed revision.
+
+\begingroup\renewcommand{\arraystretch}{1.31}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\textbf{Claim}&\textbf{Lean declaration}\\
+\midrule
+Products and the prime bound agree&\href{\proofroot/Solution.lean\#L1137}{\lean{SourceQuestion.products\_eq}}\\
+An increasing enumeration exists&\href{\proofroot/Solution.lean\#L1145}{\lean{SourceQuestion.enumerated}}\\
+The selected integer sets agree&\href{\proofroot/Solution.lean\#L1155}{\lean{SourceQuestion.intervals\_match}}\\
+The exact normalization identity&\href{\proofroot/Solution.lean\#L1183}{\lean{SourceQuestion.shift}}\\
+$Q(N)\to0$ for every such enumeration&\href{\proofroot/Solution.lean\#L1203}{\lean{SourceQuestion.density\_zero}}\\
+$P(N)\to0$ in the set formulation&\href{\proofroot/Solution.lean\#L1110}{\lean{OMA.S\_mo\_468790.main}}\\
+The two-sided bound for every $\varepsilon>0$&\href{\proofroot/Solution.lean\#L1035}{\lean{SmoothGap.rate}}\\
+The limiting exponent with natural logs&\href{\proofroot/Solution.lean\#L1085}{\lean{SmoothGap.log\_ratio\_natural}}\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\subhead{Reproducibility and scope}
+The \href{\proofroot/README.md\#build-and-verify}{build instructions} use Lean 4.35.0-rc2 and pinned dependencies.
+The \href{\proofroot/comparator.json}{comparison} permits only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The \href{\proofroot/PORTING.md}{included period library} supplies the deep approximation theorem used in (1). The estimates give the exponent of the density, leaving its leading constant and an explicit threshold open.
+
+\subhead{Sources and contributions}
+Jakub Konieczny posed the question in April 2024. His \href{https://doi.org/10.4064/aa230619-26-4}{paper on asymptotically automatic sequences} also discusses a broader problem for finite prime sets. This result concerns the primes $2,3,5$ and parity at the left endpoint only.
+The formalization builds on \href{\lts/statements/mo-468790.lean}{MMexicann's statement} and adapts counting and approximation lemmas from \href{\lts/reductions/mo-468790.R2.lean}{TheUnicat's reduction}.
+
+Félix Doublet maintains the project. OpenAI Codex (GPT-6) developed the argument using the cited work, wrote and adapted the Lean proofs, and prepared this text. The \href{\proofroot/formalization.yaml}{project record} details the contributions. Independent human review and priority remain unestablished.
+
+{\footnotesize\sffamily\color{slate}Proof revision\quad\href{https://github.com/FelixDou/open-math-agents/tree/1de673924e6de111cb824bc677db077a6cdc549e}{\texttt{1de673924e6de111cb824bc677db077a6cdc549e}}\par}
+\end{document}
