@@ -40,5 +40,5 @@ Files changed for compatibility carry a modification notice. PORTING.md
 records the changes. The file vendor/OAI.lean groups the entry points
 for building this project.
 
-This release was prepared for FelixDou with OpenAI Codex (GPT-6).
+This release was prepared for Félix Doublet (@FelixDou) with OpenAI Codex (GPT-6).
 See formalization.yaml for the division of work and review status.
