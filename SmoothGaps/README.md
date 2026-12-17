@@ -44,6 +44,12 @@ The separate [R3 reduction](lts/reductions/mo-468790.R3.lean) and [R3.H2 proof](
 
 [Download the small review package](review.zip?raw=true) alongside the original ZIP. The SHA-256 digest of the review package is `2a0f03793596be71fbc9afabe03e7bedcbed030afe0f0d15779305403a92e28a`.
 
+## Inspect the arithmetic step alone
+
+The [standalone H1 file](h1/mo-468790.R3.H1.lean) proves the exact step goal with one external import. [Reproduction instructions](h1/README.md), [the fresh replay](h1/lean433.log) and [the import-policy diagnostic](h1/lint.json) distinguish verification of the theorem from eligibility for submission. The [small download](h1.zip?raw=true) has SHA-256 `d2591fdd7385b2781a17a24c50f25361dc9f0e01334b1c1a10c02c28c40988ae`.
+
+The [independent Comparator project](https://github.com/FelixDou/open-math-agents/tree/7049554f357ddf7b84aa284b7dffed78b63aba79) states and proves the original question in two equivalent forms, together with the two-sided rate.
+
 ## Attribution
 
 Published by [FelixDou](https://github.com/FelixDou) with Codex (GPT-6). The formal statement is by [MMexicann](https://github.com/MMexicann). The elementary counting and pigeonhole lemmas build on [TheUnicat’s R2 reduction](https://github.com/lefttosolve2/open-math-agents/blob/7348ec2ae0eb40c7516e251a4e009fc4b3cfe448/reductions/mo-468790.R2.lean). The geometric step specializes [OpenAI’s transference argument](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Arith/Geometry/Transference.lean). See the [license](LICENSE), [notices](NOTICE) and [exact Git source identifiers](verification/origins.json).
