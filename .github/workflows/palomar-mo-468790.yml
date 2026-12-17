@@ -1,5 +1,5 @@
 name: Palomar preflight for MathOverflow 468790
-run-name: Check 5-smooth gaps at 7049554
+run-name: Check 5-smooth gaps at 1de6739
 
 on:
   push:
@@ -17,9 +17,9 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: FelixDou/open-math-agents
-      commit: "7049554f357ddf7b84aa284b7dffed78b63aba79"
+      commit: "1de673924e6de111cb824bc677db077a6cdc549e"
       pipeline_commit: "371b10270cd842146ac1d535cfa756092da526ff"
-      request_id: "mo468790pf01"
+      request_id: "mo468790pf02"
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
