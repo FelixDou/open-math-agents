@@ -1,0 +1,29 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+upstream/OMAStatements/S_mo_468790.lean: OK
+lts/reductions/mo-468790.R3.lean: OK
+lts/proofs/mo-468790.R3.H2.lean: OK
+upstream/PrimeLogs.lean: OK
+upstream/Simultaneous.lean: OK
+Arithmetic proof matches the published source.
+Checking OMAStatements/S_mo_468790
+OMAStatements/S_mo_468790.lean:25:8: warning: declaration uses `sorry`
+Checking OMAReductions/R_mo_468790_R3
+Checking GeometryH2
+Checking PrimeLogs
+Checking Submitted
+theorem SmoothSim.published : Tendsto OMA.S_mo_468790.exceptionalProportion atTop (nhds 0) :=
+OMA.R_mo_468790_R3.main SmoothSim.arithmetic OMA.solution
+'OMA.R_mo_468790_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothSim.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothSim.published' depends on axioms: [propext, Classical.choice, Quot.sound]
+Used axiom propext
+Used axiom Quot.sound
+Used axiom Classical.choice
+Reached 132182 declarations, including 17160 named under OAI.
+Exact upstream type. No dependency on the upstream placeholder.
+Fresh kernel verified SmoothSim.published
+Fresh kernel verified OMA.R_mo_468790_R3.main
+Fresh kernel verified OMA.solution
+Fresh kernel verified SmoothSim.arithmetic
+Verified the full theorem with both files from PR 307701.

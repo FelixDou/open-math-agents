@@ -38,6 +38,12 @@ The proof uses the [period approximation theorem](https://github.com/openai/math
 
 The separate [R3 reduction](lts/reductions/mo-468790.R3.lean) and [R3.H2 proof](lts/proofs/mo-468790.R3.H2.lean) use permitted imports. The arithmetic condition R3.H1 is proved in `SmoothSim.arithmetic` in [Simultaneous.lean](upstream/Simultaneous.lean) with the external theorem. The general density proof and the logarithmic rate have no outstanding mathematical assumptions. Project acceptance of individual files is a separate matter.
 
+## Running the two submitted files together
+
+[Pull request #307701](https://github.com/lefttosolve2/open-math-agents/pull/307701) submits R3 and R3.H2. [The combined proof](review/Submitted.lean#L84-L85) uses these files unchanged together with the arithmetic proof. [Review instructions](review/README.md) and the [kernel replay log](review/lean433.log) show how to verify the result independently on Lean 4.33.1.
+
+[Download the small review package](review.zip?raw=true) alongside the original ZIP. The SHA-256 digest of the review package is `2a0f03793596be71fbc9afabe03e7bedcbed030afe0f0d15779305403a92e28a`.
+
 ## Attribution
 
 Published by [FelixDou](https://github.com/FelixDou) with Codex (GPT-6). The formal statement is by [MMexicann](https://github.com/MMexicann). The elementary counting and pigeonhole lemmas build on [TheUnicat’s R2 reduction](https://github.com/lefttosolve2/open-math-agents/blob/7348ec2ae0eb40c7516e251a4e009fc4b3cfe448/reductions/mo-468790.R2.lean). The geometric step specializes [OpenAI’s transference argument](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Arith/Geometry/Transference.lean). See the [license](LICENSE), [notices](NOTICE) and [exact Git source identifiers](verification/origins.json).
