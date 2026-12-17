@@ -1,0 +1,12 @@
+theorem OMA.solution : Filter.Tendsto OMA.S_mo_468790.exceptionalProportion Filter.atTop (nhds 0) :=
+SmoothGap.density_from_rate
+SmoothGap.rate (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    Real.logb 2 ↑N ^ (-1 - ε) ≤ OMA.S_mo_468790.exceptionalProportion N ∧
+      OMA.S_mo_468790.exceptionalProportion N ≤ Real.logb 2 ↑N ^ (-1 + ε)
+SmoothGap.log_ratio_natural :
+  Filter.Tendsto (fun N => Real.log (OMA.S_mo_468790.exceptionalProportion N) / Real.log (Real.log ↑N)) Filter.atTop
+    (nhds (-1))
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothGap.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothGap.log_ratio_natural' depends on axioms: [propext, Classical.choice, Quot.sound]

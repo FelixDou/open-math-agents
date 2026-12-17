@@ -1,0 +1,29 @@
+def OMA.S_mo_468790.exceptional : Set ℕ :=
+{n |
+  ∃ lo hi,
+    lo ∈ Nat.smoothNumbers 6 ∧
+      hi ∈ Nat.smoothNumbers 6 ∧ Odd lo ∧ n ∈ Set.Ico lo hi ∧ ∀ m ∈ Nat.smoothNumbers 6, m ∉ Set.Ioo lo hi}
+def OMA.S_mo_468790.exceptionalProportion : ℕ → ℝ :=
+fun N => ↑{x ∈ Finset.range N | x ∈ OMA.S_mo_468790.exceptional}.card / ↑N
+theorem OMA.S_mo_468790.main : Filter.Tendsto OMA.S_mo_468790.exceptionalProportion Filter.atTop (nhds 0) :=
+SmoothGap.density_from_rate
+SmoothGap.rate (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    Real.logb 2 ↑N ^ (-1 - ε) ≤ OMA.S_mo_468790.exceptionalProportion N ∧
+      OMA.S_mo_468790.exceptionalProportion N ≤ Real.logb 2 ↑N ^ (-1 + ε)
+SmoothGap.log_ratio_natural :
+  Filter.Tendsto (fun N => Real.log (OMA.S_mo_468790.exceptionalProportion N) / Real.log (Real.log ↑N)) Filter.atTop
+    (nhds (-1))
+'OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodLists.assembled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SmoothGap.log_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothGap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothGap.cover_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothGap.short_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothGap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothGap.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothGap.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothGap.log_ratio_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_468790.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

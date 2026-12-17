@@ -1,0 +1,43 @@
+# Odd starts between consecutive 5-smooth numbers
+
+This is a Lean proof of [Jakub Konieczny’s MathOverflow question 468790](https://mathoverflow.net/questions/468790), listed as [mo-468790 on Left to Solve](https://lefttosolve.com/p/mo-468790). It includes a quantitative strengthening.
+
+For each positive integer $n$, take the largest $2^a3^b5^c\le n$ with nonnegative integer exponents. Count $n$ if that product is odd. Write $P(N)$ for the count below $N$ divided by $N$. For example, $[25,27)$ contributes 25 and 26. The interval starting at 27 contributes separately.
+
+**The exceptional set has natural density zero.** More precisely, put $L=\log_2 N$. For every $\varepsilon>0$ and all sufficiently large $N$,
+
+$$
+L^{-1-\varepsilon}\le P(N)\le L^{-1+\varepsilon}.
+$$
+
+Equivalently $\log P(N)/\log\log N\to -1$. The proof leaves the leading constant open.
+
+- Read the [three-page note](ExceptionalGaps.pdf) or the [mathematical argument](Proof.md).
+- Inspect [the main Lean source](ExceptionalGaps.lean), the [enumeration version](scripts/SourceQuestion.lean) and the [proof using simultaneous approximation](upstream/Simultaneous.lean).
+- Download the [complete Lean project](SmoothGaps.zip?raw=true) with all 949 period-library modules, build scripts, the source for the note and verification logs.
+
+## Reproduction
+
+The ZIP is the complete project. The other files here are selected for online reading. Extract the ZIP and run the commands below with Git, Bash and a Lean installation managed by elan. Lake fetches Mathlib and its dependencies separately.
+
+```bash
+cd SmoothGaps
+lake exe cache get
+bash verify.sh --all
+lake env lean scripts/SourceQuestion.lean
+lake env lean --run scripts/ProofAudit.lean
+```
+
+The archive SHA-256 is `7ecc1847db5017b209831c1bb20540f301f024d47b2a792fccefaea23c023969`. It records the local verification before publication, including the original state of the open problem.
+
+The canonical project uses Lean 4.34.1. A separate compatibility patch in the archive targets 4.33.1. All three proof routes were checked locally against the [unchanged reference statement](https://github.com/lefttosolve2/open-math-agents/blob/7348ec2ae0eb40c7516e251a4e009fc4b3cfe448/statements/mo-468790.lean). Only its type is used in the comparison checks. The standalone proof has no placeholder. See the [axiom report](verification/audit.txt), the [exact-type test](verification/exact-rate.log), the [fresh kernel replay](verification/fresh-reachable.log) and the [full import replay](verification/fresh-all.log).
+
+## Relation to the project checker
+
+The proof uses the [period approximation theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Proofs/PolynomialApproximation.lean#L225-L229) from OpenAI's Lean library. Its imports fall outside the Left to Solve checker’s current allowlist.
+
+The separate [R3 reduction](lts/reductions/mo-468790.R3.lean) and [R3.H2 proof](lts/proofs/mo-468790.R3.H2.lean) use permitted imports. The arithmetic condition R3.H1 is proved in `SmoothSim.arithmetic` in [Simultaneous.lean](upstream/Simultaneous.lean) with the external theorem. The general density proof and the logarithmic rate have no outstanding mathematical assumptions. Project acceptance of individual files is a separate matter.
+
+## Attribution
+
+Published by [FelixDou](https://github.com/FelixDou) with Codex (GPT-6). The formal statement is by [MMexicann](https://github.com/MMexicann). The elementary counting and pigeonhole lemmas build on [TheUnicat’s R2 reduction](https://github.com/lefttosolve2/open-math-agents/blob/7348ec2ae0eb40c7516e251a4e009fc4b3cfe448/reductions/mo-468790.R2.lean). The geometric step specializes [OpenAI’s transference argument](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Arith/Geometry/Transference.lean). See the [license](LICENSE), [notices](NOTICE) and [exact Git source identifiers](verification/origins.json).

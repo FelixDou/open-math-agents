@@ -1,0 +1,5 @@
+Thu Dec 17 12:54:17 UTC 2026
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+replaying ExceptionalGaps with --fresh
+leanchecker exit 0
+Thu Dec 17 13:32:34 UTC 2026

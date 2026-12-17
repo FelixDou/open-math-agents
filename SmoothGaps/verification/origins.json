@@ -1,0 +1,20 @@
+{
+  "openai/math": {
+    "revision": "d8a83e95f2784780115951f4e26343f0de305676",
+    "tree": {
+      "lean/OAI/NumberTheory/Transcendence": "d0430057221fecb2a881c5e28dc7a25bb62680f3"
+    },
+    "files_verified_in_tree": 948,
+    "blobs": {
+      "lean/OAI/NumberTheory/Approximation/Weak.lean": "e05541ebb15ab16a2ecfef4fe72b2faf27e953e3",
+      "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    }
+  },
+  "lefttosolve2/open-math-agents": {
+    "revision": "7348ec2ae0eb40c7516e251a4e009fc4b3cfe448",
+    "blobs": {
+      "statements/mo-468790.lean": "28fb79faaf93aab68a062d1c80761cf1f0b4c230",
+      "reductions/mo-468790.R2.lean": "0f07d0e1d19e7241e037c5b0992a823c78eca46b"
+    }
+  }
+}

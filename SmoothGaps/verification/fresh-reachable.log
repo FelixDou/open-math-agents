@@ -1,0 +1,12 @@
+Thu Dec 17 12:47:14 UTC 2026
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Used axiom propext
+Used axiom Quot.sound
+Used axiom Classical.choice
+The proofs use 132690 declarations, including 17177 named under OAI.
+Fresh kernel verified OMA.S_mo_468790.main
+Fresh kernel verified OMA.solution
+Fresh kernel verified SmoothGap.rate
+Fresh kernel verified SmoothGap.log_ratio_natural
+Replay exit 0
+Thu Dec 17 12:52:53 UTC 2026
